@@ -2,1007 +2,367 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
+    <title>Ahmad Yusuf</title>
+    <meta
+      name="claude:search"
+      content="Website portofolio pribadi Ahmad Yusuf, minimalis hitam putih dengan logo kotak, navigasi Home, Docs., dan Project, teks rata kiri-kanan berfont tipis, serta ikon GitHub, LinkedIn, dan kontak di footer. Mirip personal website developer."
+    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Portofolio</title>
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #efefef;
-        --card: #fff;
-        --tx: #111;
-        --mu: #6b7280;
-        --bd: #e5e7eb;
-        --ac: #bf1a25;
-        --chip: #f4f4f5;
-        --button2: #ce4257;
-        color-scheme: light;
+        --bg: #fff;
+        --fg: #000;
+        --muted: #555;
+        --logo-bg: #000;
+        --logo-fg: #fff;
+        --accent: #f2542d;
         box-sizing: border-box;
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #0c0c0e;
-          --card: #17171a;
-          --tx: #f4f4f5;
-          --mu: #9ca3af;
-          --bd: #2a2a2f;
-          --ac: #bf1a25;
-          --chip: #222227;
-          --button2: #ce4257;
-          color-scheme: dark;
+          --bg: #0e0e0e;
+          --fg: #f2f2f2;
+          --muted: #999;
+          --logo-bg: #f2f2f2;
+          --logo-fg: #0e0e0e;
         }
       }
       :root[data-theme="dark"] {
-        --bg: #0c0c0e;
-        --card: #17171a;
-        --tx: #f4f4f5;
-        --mu: #9ca3af;
-        --bd: #2a2a2f;
-        --ac: #bf1a25;
-        --chip: #222227;
-        --button2: #ce4257;
-        color-scheme: dark;
+        --bg: #0e0e0e;
+        --fg: #f2f2f2;
+        --muted: #999;
+        --logo-bg: #f2f2f2;
+        --logo-fg: #0e0e0e;
       }
       html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 16px;
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
       }
       body {
+        margin: 0;
         background: var(--bg);
-        color: var(--tx);
-        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        color: var(--fg);
+        font-family:
+          "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-weight: 400;
+        font-size: 15px;
+        line-height: 1.75;
       }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--bd);
-        border-radius: 1rem;
+      .page {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 96px 24px 72px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto;
+        column-gap: 24px;
+        row-gap: 56px;
       }
-      .mu {
-        color: var(--mu);
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        color: inherit;
+        text-decoration: none;
       }
-      .ac {
-        color: var(--ac);
+      .brand img {
+        width: 35px;
+        height: 35px;
       }
-      .bd {
-        border-color: var(--bd);
-      }
-      aside {
-        width: 16rem;
-        transition: width 0.25s;
-      }
-      main {
-        margin-left: 16.75rem;
-        transition: margin 0.25s;
-      }
-      body.c aside {
-        width: 5rem;
-      }
-      body.c main {
-        margin-left: 5.75rem;
-      }
-      body.c .lbl,
-      body.c .bdg,
-      body.c .brand,
-      body.c .prof-t {
-        display: none;
-      }
-      .dot {
-        display: none;
-      }
-      body.c .dot {
-        display: block;
-      }
-      body.c .nav a,
-      body.c .prof {
+      .logo {
+        width: 45px;
+        height: 34px;
+        background: var(--logo-bg);
+        color: var(--logo-fg);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
         justify-content: center;
       }
-      body.c .grp {
-        text-align: center;
+      .name {
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
       }
-      .nav a {
+      nav {
+        grid-column: 2;
+        grid-row: 1;
         display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.65rem 0.5rem;
-        border-radius: 0.75rem;
-        color: var(--mu);
+        gap: 26px;
+        align-self: center;
+      }
+      nav a {
         position: relative;
-        font-weight: 500;
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 16px;
+        transition: color 0.2s;
       }
-      .nav a:hover {
-        background: var(--chip);
+      nav a:hover,
+      nav a.on {
+        color: var(--accent);
       }
-      .nav a.on {
-        color: var(--tx);
-        font-weight: 700;
-      }
-      .nav a.on svg {
-        color: var(--tx);
-      }
-      .bdg {
-        margin-left: auto;
-        border: 1px solid var(--bd);
-        border-radius: 0.5rem;
-        padding: 0.1rem 0.5rem;
-        font-size: 0.85rem;
-      }
-      .dot {
+      nav a.on::before {
+        content: "";
         position: absolute;
-        right: 0.9rem;
+        left: -10px;
         top: 50%;
-        width: 0.4rem;
-        height: 0.4rem;
-        border-radius: 9999px;
-        background: var(--ac);
-        transform: translateY(-50%);
+        width: 3px;
+        height: 16px;
+        margin-top: -8px;
+        background: var(--fg);
       }
-      .ic {
-        width: 1.5rem;
-        height: 1.5rem;
-        flex: none;
+      main {
+        grid-column: 1/3;
+        grid-row: 2;
       }
-      .icedu {
-        width: 2.35rem;
-        height: 2.35rem;
-        flex: none;
-      }
-      .mbtn {
-        display: grid;
-        place-items: center;
-        width: 2.4rem;
-        height: 2.4rem;
-        border-radius: 9999px;
-        border: 1px solid var(--bd);
-        color: var(--tx);
-        cursor: pointer;
-      }
-      .mbtn:hover {
-        background: var(--chip);
-      }
-      .mbtn.main {
-        width: 3rem;
-        height: 3rem;
-        background: var(--ac);
-        border-color: var(--ac);
-        color: #fff;
-      }
-      .mbtn.main:hover {
-        opacity: 0.88;
-        background: var(--ac);
-      }
-      .mbtn[aria-pressed="true"] {
-        color: var(--ac);
-        border-color: var(--ac);
-      }
-      .mbtn:focus-visible,
-      .trk:focus-visible {
-        outline: 2px solid var(--ac);
-        outline-offset: 2px;
-      }
-      .trk {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        width: 100%;
-        padding: 0.55rem 0.75rem;
-        border-radius: 0.75rem;
-        text-align: left;
-        cursor: pointer;
-      }
-      .trk:hover {
-        background: var(--chip);
-      }
-      .trk.on {
-        background: var(--chip);
-      }
-      .trk.on .tn {
-        font-weight: 700;
-        color: var(--ac);
-      }
-      .trk .no {
-        width: 1.5rem;
-        text-align: center;
-        font-size: 0.85rem;
-        color: var(--mu);
-        flex: none;
-      }
-      main section {
+      .view {
         display: none;
       }
-      main section.show {
+      .view.on {
         display: block;
       }
-      @media (max-width: 767px) {
-        body:not(.o) aside {
-          width: 5rem;
+      .view p {
+        margin: 0;
+        text-align: justify;
+        hyphens: auto;
+      }
+      ul.items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.items li {
+        padding: 6px 0;
+      }
+      ul.items a {
+        color: var(--fg);
+        text-underline-offset: 4px;
+        transition: color 0.2s;
+      }
+      ul.items a:hover {
+        color: var(--accent);
+      }
+      ul.items small {
+        display: block;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      footer {
+        grid-column: 1/3;
+        grid-row: 3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      .icons {
+        display: flex;
+        gap: 26px;
+      }
+      .icons a {
+        color: var(--fg);
+        display: flex;
+        transition: color 0.2s;
+      }
+      .icons a:hover {
+        color: var(--accent);
+      }
+      .icons svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          font-size: 14px;
+        }
+        .page {
+          grid-template-columns: 1fr 104px;
+          grid-template-rows: auto 1fr auto;
+          padding: 56px 24px 48px;
+          row-gap: 40px;
+          min-height: 100vh;
+        }
+        .brand {
+          gap: 16px;
+          grid-row: 1;
+          grid-column: 1;
+        }
+        .name {
+          font-size: 12px;
+        }
+        nav {
+          grid-column: 2;
+          grid-row: 1 / 3;
+          flex-direction: column;
+          gap: 14px;
+          align-self: start;
+          align-items: flex-start;
+          padding-left: 4px;
+        }
+        nav a {
+          font-size: 15px;
+        }
+        nav a.on::before {
+          left: auto;
+          right: -14px;
         }
         main {
-          margin-left: 5.75rem !important;
+          grid-column: 1;
+          grid-row: 2;
         }
-        body:not(.o) .lbl,
-        body:not(.o) .bdg,
-        body:not(.o) .brand,
-        body:not(.o) .prof-t {
-          display: none;
+        .view p {
+          font-size: 15px;
+          line-height: 1.7;
         }
-        body:not(.o) .dot {
-          display: block;
+        footer {
+          grid-column: 1 / 3;
+          grid-row: 3;
+          align-self: end;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+          font-size: 13px;
+        }
+        .icons {
+          gap: 20px;
+        }
+        .icons svg {
+          width: 18px;
+          height: 18px;
         }
       }
     </style>
   </head>
-  <body class="min-h-screen">
-    <aside
-      class="card fixed left-2 top-2 bottom-2 z-20 flex flex-col overflow-hidden"
-      style="top: calc(0.5rem + env(safe-area-inset-top, 0px))"
-    >
-      <div class="flex items-center justify-between px-4 py-5 border-b bd">
-        <div class="flex items-center gap-2 min-w-0">
-          <button
-            id="logo"
-            aria-label="Buka sidebar"
-            class="grid h-11 w-11 flex-none place-items-center rounded-xl text-white font-bold cursor-pointer"
-          >
-            <img src="asset/Logo Mawar.webp" alt="" />
-          </button>
-          <span class="brand text-xl font-bold ac truncate">AHMAD <BR>YUSUF</BR></span>
-        </div>
-        <button
-          id="tg"
-          class="brand grid h-9 w-9 place-items-center rounded-lg border bd"
-          style="background: var(--chip)"
-          aria-label="Collapse sidebar"
-        >
-          <i data-i="dl" class="ic" style="width: 1rem; height: 1rem"></i>
-        </button>
-      </div>
-
-      <div class="px-3 py-4 border-b bd">
-        <div class="grp text-sm mu mb-2 px-1">Profile</div>
-        <div class="prof flex items-center gap-2 rounded-xl border bd p-2">
-          <div
-            class="grid h-9 w-9 flex-none place-items-center rounded-lg text-white font-bold"
-          >
-            <img src="asset/Profil.webp" alt="" />
-          </div>
-          <div class="prof-t min-w-0 flex-1 leading-tight">
-            <div class="font-semibold truncate">Yusuf</div>
-            <div class="text-xs mu truncate">Technical Engineer</div>
-          </div>
-          <i
-            data-i="cd"
-            class="prof-t ic mu"
-            style="width: 1rem; height: 1rem"
-          ></i>
-        </div>
-      </div>
-
-      <nav class="nav flex-1 overflow-y-auto px-3 py-3" id="nav"></nav>
-
-      <div class="border-t bd p-3">
-        <button
-          id="open"
-          class="md:hidden w-full rounded-lg border bd py-2 text-sm"
-        >
-          ☰
-        </button>
-        <div class="lbl text-xs mu px-1 hidden md:block">© 2026 Yusuf</div>
-      </div>
-    </aside>
-
-    <main class="p-3 md:p-8 min-w-0 w-auto">
-      <!-- HERO / ABOUT -->
-      <section id="about" class="card p-6 md:p-8 mb-6">
-        <div class="flex items-center justify-between mb-6 text-sm mu">
-          <span class="inline-flex items-center gap-2"
-            ><i data-i="clock" class="ic" style="width: 1rem; height: 1rem"></i>
-            Waktu Lokal</span
-          >
-          <span id="clk" class="font-mono">--:--:--</span>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-6 items-start">
-          <div>
-            <h1 class="text-3xl font-bold">Hello! Welcome.</h1>
-            <p class="mu mt-4 leading-relaxed text-justify">
-              Tech & Open Source Explorer | Selalu penasaran dengan cara kerja
-              teknologi di balik layar.
-            </p>
-            <p class="mu mt-3 leading-relaxed text-justify">
-              I am currently working at
-              <a
-                class="ac"
-                href="https://maximus.co.id/"
-                target="_blank"
-                rel="noopener"
-                >PT. Maximus Teknologi Indonesia</a
-              >
-              as a Technical Support and Sales Support Officer. In my personal
-              lab I build simple web apps from scratch, turning theory into real
-              code and learning from my mistakes along the way.
-            </p>
-            <a
-              href="#contact"
-              class="inline-flex items-center gap-2 mt-5 rounded-xl px-5 py-2.5 text-white font-semibold"
-              style="background: var(--ac)"
-              >Let's Talk
-              <i data-i="ar" class="ic" style="width: 1rem; height: 1rem"></i
-            ></a>
-          </div>
-        </div>
-
-        <!-- MUSIK -->
-        <div class="border-t bd mt-8 pt-6" id="mp">
-          <h2 class="text-xl font-bold">Music</h2>
-          <p class="text-sm mu mt-1 mb-4">
-            Lagu-lagu yang menemani saya belajar.
+  <body>
+    <div class="page">
+      <a class="brand" href="#home"
+        ><img src="/asset/Logo.png" alt="Logo" /><span class="name"
+          >Ahmad Yusuf</span
+        ></a
+      >
+      <nav>
+        <a href="#home" data-v="home">Home</a>
+        <a href="#docs" data-v="docs">Docs.</a>
+        <a href="#project" data-v="project">Project</a>
+      </nav>
+      <main>
+        <section class="view" id="v-home">
+          <p>
+            Halo, saya Ahmad Yusuf, seorang software engineer yang tinggal di
+            Jakarta, Indonesia. Saya senang membangun produk digital yang
+            sederhana, cepat, dan mudah digunakan, dengan fokus pada arsitektur
+            sistem, performa, dan keandalan.
           </p>
-          <div
-            id="mh"
-            class="hidden mb-4 rounded-xl border bd px-4 py-2.5 text-sm"
-            style="background: var(--chip)"
-            role="status"
-          ></div>
-          <div class="rounded-xl border-red-500 bd p-4" style="background: #fae0e4">
-            <div class="flex items-center gap-3">
-              <span
-                class="grid h-12 w-12 flex-none place-items-center rounded-xl text-white"
-                style="background: linear-gradient(135deg, #bf1a25, #bf1a25)"
-                id="mi"
-              ></span>
-              <div class="min-w-0 flex-1">
-                <div id="mt" class="font-semibold truncate">-</div>
-                <div id="ma" class="text-sm mu truncate">-</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-4 text-xs mu">
-              <span id="mc" class="font-mono w-10 text-right">0:00</span>
-              <input
-                id="ms"
-                type="range"
-                min="0"
-                max="1000"
-                value="0"
-                aria-label="Posisi lagu"
-                class="flex-1"
-                style="accent-color: var(--ac)"
-              />
-              <span id="md" class="font-mono w-10">0:00</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
-              <div class="flex items-center gap-2">
-                <button
-                  id="mshuf"
-                  class="mbtn"
-                  aria-label="Acak"
-                  aria-pressed="false"
-                ></button>
-                <button
-                  id="mprev"
-                  class="mbtn"
-                  aria-label="Lagu sebelumnya"
-                ></button>
-                <button
-                  id="mplay"
-                  class="mbtn main"
-                  aria-label="Putar"
-                ></button>
-                <button
-                  id="mnext"
-                  class="mbtn"
-                  aria-label="Lagu berikutnya"
-                ></button>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="mmute" class="mbtn" aria-label="Bisukan"></button>
-                <input
-                  id="mv"
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="70"
-                  aria-label="Volume"
-                  class="w-24"
-                  style="accent-color: var(--ac)"
-                />
-              </div>
-            </div>
-            <p id="mst" class="text-xs mu mt-3 hidden"></p>
-          </div>
-          <ol class="mt-3 space-y-1" id="mlist"></ol>
-        </div>
-      </section>
-
-      <!-- EDUCATION -->
-      <section id="education" class="card p-6 md:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-5">Educational Background</h2>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="rounded-xl border bd p-4">
-            <img src="asset/ICBI_Logo.png" alt="" class="icedu" />
-            <h3 class="font-semibold mt-3">Institut Citra Buana Indonesia</h3>
-            <p class="text-sm mu">2026 – Present</p>
-            <p class="mt-1">S1 Sistem Informasi</p>
-            <a
-              class="ac text-sm underline"
-              href="https://cbi.ac.id/"
-              target="_blank"
-              rel="noopener"
-              >www.cbi.ac.id</a
-            >
-          </div>
-          <div class="rounded-xl border bd p-4">
-            <img
-              src="asset/SMK_Bela_Nusantara_Cianjur_Logo.png"
-              alt=""
-              class="icedu"
-            />
-            <h3 class="font-semibold mt-3">SMK Bela Nusantara Cianjur</h3>
-            <p class="text-sm mu">2009 – 2012</p>
-            <p class="mt-1">Teknik Komputer &amp; Jaringan</p>
-            <a
-              class="ac text-sm underline"
-              href="https://www.smkbn.sch.id/"
-              target="_blank"
-              rel="noopener"
-              >www.smkbn.sch.id</a
-            >
-          </div>
-        </div>
-        <h2 class="text-xl font-bold mt-8 mb-4">Professional Qualifications</h2>
-        <div class="rounded-xl border bd p-4 flex items-center gap-4">
-          <img src="asset/MT_Symbol_Line_Black.svg" alt="" class="icedu" />
-          <div>
-            <h3 class="font-semibold">MikroTik Certified Network Associate</h3>
-            <p class="text-sm mu">MTCNA · 2026 · MikroTik</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience" class="card p-6 md:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-6">Professional Experience</h2>
-        <ol class="relative border-l bd ml-2 space-y-7" id="exp"></ol>
-      </section>
-
-      <!-- PORTFOLIO -->
-      <section id="portfolio" class="mb-6">
-        <h2 class="text-xl font-bold mb-4 px-1">My Project</h2>
-        <div class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3" id="proj"></div>
-      </section>
-
-      <!-- DOKUMEN -->
-      <section id="documents" class="mb-6">
-        <h2 class="text-xl font-bold mb-1 px-1">Dokumen / Makalah</h2>
-        <div class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3" id="docs"></div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="card p-6 md:p-8 mb-6">
-        <h2 class="text-xl font-bold">Contact Me</h2>
-        <p class="mu mt-1 mb-5">
-          Let's connect! Please leave a message using the form below.
-        </p>
-        <div class="space-y-3" id="cf">
-          <input
-            id="n"
-            placeholder="Full Name"
-            class="w-full rounded-xl border bd bg-transparent px-4 py-2.5 outline-none focus:ring-2"
-            style="--tw-ring-color: var(--ac)"
-          />
-          <input
-            id="e"
-            type="email"
-            placeholder="Email"
-            class="w-full rounded-xl border bd bg-transparent px-4 py-2.5 outline-none focus:ring-2"
-            style="--tw-ring-color: var(--ac)"
-          />
-          <textarea
-            id="m"
-            rows="4"
-            placeholder="Message"
-            class="w-full rounded-xl border bd bg-transparent px-4 py-2.5 outline-none focus:ring-2"
-            style="--tw-ring-color: var(--ac)"
-          ></textarea>
-          <button
-            id="send"
-            class="rounded-xl px-5 py-2.5 text-white font-semibold"
-            style="background: var(--ac)"
-          >
-            Send a message
-          </button>
-          <p id="ok" class="text-sm ac hidden">
-            Terima kasih! Pesan Anda sudah dicatat (demo – hubungkan ke
-            backend/email untuk mengirim sungguhan).
+          <p>
+            Saat ini saya mengerjakan berbagai proyek web menggunakan TypeScript
+            dan Node. Di waktu luang, saya suka menulis catatan teknis, membaca,
+            dan mencoba hal-hal baru.
           </p>
+          <p>
+            Terbuka untuk berjejaring dan kolaborasi. Silakan hubungi saya
+            melalui ikon kontak di bawah.
+          </p>
+        </section>
+        <section class="view" id="v-docs">
+          <ul class="items">
+            <li>
+              <a href="#">Judul dokumentasi atau tulisan pertama</a
+              ><small>2026 · Deskripsi singkat satu baris.</small>
+            </li>
+            <li>
+              <a href="#">Judul dokumentasi atau tulisan kedua</a
+              ><small>2025 · Deskripsi singkat satu baris.</small>
+            </li>
+            <li>
+              <a href="#">Judul dokumentasi atau tulisan ketiga</a
+              ><small>2024 · Deskripsi singkat satu baris.</small>
+            </li>
+          </ul>
+        </section>
+        <section class="view" id="v-project">
+          <ul class="items">
+            <li>
+              <a href="#">Nama proyek pertama</a
+              ><small>Deskripsi singkat, teknologi yang dipakai.</small>
+            </li>
+            <li>
+              <a href="#">Nama proyek kedua</a
+              ><small>Deskripsi singkat, teknologi yang dipakai.</small>
+            </li>
+            <li>
+              <a href="#">Nama proyek ketiga</a
+              ><small>Deskripsi singkat, teknologi yang dipakai.</small>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <span>© 2026 Ahmad Yusuf.</span>
+        <div class="icons">
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"
+              /></svg
+          ></a>
+          <a
+            href="https://linkedin.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.1 19H5V9.6h3.1zM6.55 8.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM19 19h-3.1v-4.57c0-1.09-.02-2.49-1.52-2.49s-1.75 1.19-1.75 2.41V19h-3.1V9.6h2.97v1.28h.04a3.26 3.26 0 0 1 2.93-1.61c3.13 0 3.71 2.06 3.71 4.74z"
+              /></svg
+          ></a>
+          <a href="mailto:halo@contoh.com" aria-label="Kontak"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M21 2H3a1 1 0 0 0-1 1v19l4-4h15a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM17 13H7v-1.6h10zm0-3H7V8.4h10zm0-3H7V5.4h10z"
+                transform="translate(0 .5)"
+              /></svg
+          ></a>
         </div>
-        <p class="mu mt-7 mb-3 text-sm">
-          Or find me on the following social media platforms:
-        </p>
-        <div
-          class="grid gap-3 grid-cols-[minmax(0,1fr)] sm:grid-cols-[repeat(2,minmax(0,1fr))] xl:grid-cols-[repeat(4,minmax(0,1fr))]"
-          id="soc"
-        ></div>
-      </section>
-      <footer class="text-center text-sm mu py-4">
-        © 2026 Yusuf. All rights reserved.
       </footer>
-    </main>
-
+    </div>
     <script>
-      const P = {
-        dl: '<path d="M8.354 1.646a.5.5 0 0 1 0 .708L2.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/><path d="M12.354 1.646a.5.5 0 0 1 0 .708L6.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>',
-        dr: '<path d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"/><path d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"/>',
-        cd: '<path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>',
-        home: '<path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z"/>',
-        S: (d) => d,
-      };
-      const st = (d) =>
-        `<g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
-      Object.assign(P, {
-        cap: st(
-          '<path d="M8 2 1 5.5 8 9l7-3.5L8 2z"/><path d="M4 7.3V11c0 1 1.8 2 4 2s4-1 4-2V7.3"/><path d="M15 5.5V10"/>',
-        ),
-        award: st(
-          '<circle cx="8" cy="6" r="4"/><path d="m5.5 9.3-1 5.2L8 12.8l3.5 1.7-1-5.2"/>',
-        ),
-        brief: st(
-          '<rect x="1.5" y="4.5" width="13" height="9" rx="1.5"/><path d="M5.5 4.5v-1.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M1.5 8.5h13"/>',
-        ),
-        grid: st(
-          '<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>',
-        ),
-        mail: st(
-          '<rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m1.8 4 6.2 4.8L14.2 4"/>',
-        ),
-        user: st(
-          '<circle cx="8" cy="5" r="2.8"/><path d="M2.5 14c.4-2.8 2.8-4.5 5.5-4.5s5.1 1.7 5.5 4.5"/>',
-        ),
-        clock: st(
-          '<circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.3 1.5"/>',
-        ),
-        pdf: st(
-          '<path d="M9.500 1.500H4a1.500 1.500 0 0 0-1.500 1.500v10A1.500 1.500 0 0 0 4 14.500h8a1.500 1.500 0 0 0 1.500-1.500V5.500l-4-4z"/><path d="M9.500 1.500v4h4M5.500 9h5M5.500 11.500h3"/>',
-        ),
-        eye: st(
-          '<path d="M1 8s2.500-4.500 7-4.500S15 8 15 8s-2.500 4.500-7 4.500S1 8 1 8z"/><circle cx="8" cy="8" r="2"/>',
-        ),
-        down: st(
-          '<path d="M8 2v8.500M4.500 7.500 8 11l3.500-3.500M2.500 13.500h11"/>',
-        ),
-        ar: st('<path d="M3 8h10M9 4l4 4-4 4"/>'),
-        play: '<path d="M4.500 2.500v11l9-5.500z"/>',
-        pause: '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>',
-        next: '<path d="M3 3v10l7.500-5zM11.500 3h2v10h-2z"/>',
-        prev: '<path d="M13 3v10L5.500 8zM2.500 3h2v10h-2z"/>',
-        vol: st(
-          '<path d="M2 6v4h2.500L8 13V3L4.500 6H2Z"/><path d="M10.500 5.500a3.500 3.500 0 0 1 0 5M12 3.500a6 6 0 0 1 0 9"/>',
-        ),
-        mute: st(
-          '<path d="M2 6v4h2.500L8 13V3L4.500 6H2Z"/><path d="m10.500 6 4 4M14.500 6l-4 4"/>',
-        ),
-        shuf: st(
-          '<path d="M1.500 4.500h2c3 0 4 7 7 7h4M1.500 11.500h2c1 0 1.800-.8 2.500-1.800M8.500 6.300C9 5.500 9.700 4.500 10.500 4.500h4M12.500 2.500l2 2-2 2M12.500 9.500l2 2-2 2"/>',
-        ),
-        note: st(
-          '<path d="M6 12V3l7-1.500V10.500"/><circle cx="4.500" cy="12" r="1.500"/><circle cx="11.500" cy="10.500" r="1.500"/>',
-        ),
-        mail: st(
-          '<rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m1.8 4 6.2 4.8L14.2 4"/>',
-        ),
-        user: st(
-          '<circle cx="8" cy="5" r="2.8"/><path d="M2.5 14c.4-2.8 2.8-4.5 5.5-4.5s5.1 1.7 5.5 4.5"/>',
-        ),
-        clock: st(
-          '<circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.3 1.5"/>',
-        ),
-        ar: st('<path d="M3 8h10M9 4l4 4-4 4"/>'),
-        file: st(
-          '<path d="M9.500 1.500H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-8l-3.500-4Z"/><path d="M9.500 1.500v4H13M5.500 9h5M5.500 11.500h3"/>',
-        ),
-        down: st(
-          '<path d="M8 2v8.500M4.500 7.500 8 11l3.500-3.500M3 13.500h10"/>',
-        ),
-        eye: st(
-          '<path d="M1 8s2.500-4.500 7-4.500S15 8 15 8s-2.500 4.500-7 4.500S1 8 1 8Z"/><circle cx="8" cy="8" r="2"/>',
-        ),
-        ext: st(
-          '<path d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/>',
-        ),
-        gh: st(
-          '<path d="M6 13.5c-3 1-3-1.5-4.5-2M10 14v-2.2c0-.8.1-1.3-.5-1.8 2-.2 4-1 4-4.2A3.300 3.300 0 0 0 13 3.500 3 3 0 0 0 12.900 1.200S12 .9 10 2.200a7 7 0 0 0-4 0C4 .9 3.100 1.200 3.100 1.200A3 3 0 0 0 3 3.500 3.300 3.300 0 0 0 2 5.800c0 3.200 2 4 4 4.200-.5.500-.5 1-.5 1.800V14"/>',
-        ),
-        li: st(
-          '<rect x="1.8" y="1.8" width="12.400" height="12.400" rx="2"/><path d="M5 7v4M5 4.800v.1M8 11V7m0 2c0-1.200.8-2 2-2s1.500.8 1.500 2v2"/>',
-        ),
-        ig: st(
-          '<rect x="2" y="2" width="12" height="12" rx="3.500"/><circle cx="8" cy="8" r="2.700"/><circle cx="11.600" cy="4.400" r=".4"/>',
-        ),
-        yt: st(
-          '<rect x="1.500" y="3.500" width="13" height="9" rx="2.500"/><path d="M6.500 6v4l3.500-2z"/>',
-        ),
-      });
-      const ic = (n, c = "ic") =>
-        `<svg class="${c}" viewBox="0 0 16 16" fill="currentColor">${P[n]}</svg>`;
-      function paint(r = document) {
-        r.querySelectorAll("i[data-i]").forEach((e) => {
-          const s = document.createElement("span");
-          s.innerHTML = ic(e.dataset.i, e.className);
-          const v = s.firstChild;
-          v.setAttribute("style", e.getAttribute("style") || "");
-          e.replaceWith(v);
+      function route() {
+        var h = (location.hash || "#home").slice(1);
+        if (["home", "docs", "project"].indexOf(h) < 0) h = "home";
+        document.querySelectorAll(".view").forEach(function (e) {
+          e.classList.toggle("on", e.id === "v-" + h);
+        });
+        document.querySelectorAll("nav a").forEach(function (a) {
+          a.classList.toggle("on", a.dataset.v === h);
         });
       }
-
-      const NAV = [
-        [
-          "General",
-          [
-            ["about", "Dashboard", "home", 0, 0],
-            ["education", "Education", "cap", 0, 1],
-            ["experience", "Experience", "brief", 5, 1],
-          ],
-        ],
-        [
-          "Tools",
-          [
-            ["portfolio", "Portofolio", "grid", 3, 0],
-            ["documents", "Dokumen", "pdf", 0, 1],
-            ["contact", "Contact", "mail", 0, 1],
-          ],
-        ],
-      ];
-      document.getElementById("nav").innerHTML = NAV.map(
-        ([g, items], i) =>
-          `${i ? '<div class="h-2"></div>' : ""}` +
-          items
-            .map(
-              ([id, l, i, b, d]) =>
-                `<a href="#${id}" data-id="${id}">${ic(i)}<span class="lbl">${l}</span>${b ? `<span class="bdg">${b}</span>` : ""}${d || b ? '<span class="dot"></span>' : ""}</a>`,
-            )
-            .join(""),
-      ).join("");
-
-      const EXP = [
-        [
-          "Technical Support | Sales Support",
-          "PT Maximus Teknologi Indonesia",
-          "2024 – Present",
-          [
-            "2026 | Preparation and submission of the SKK Migas Server Renewal and Maintenance Tender Proposal.",
-            "2026 | Preparation and submission of the SKK Migas Sistem Backup Renewal and Maintenance Tender Proposal.",
-            "2025 | Technical Support Project Implementation: Kemenham.",
-            "2025 | Preparation and submission of the SKK Migas Server Renewal Tender Proposal.",
-            "2024 | Preparation and submission of the SKK Migas Server Renewal Tender Proposal.",
-          ],
-        ],
-        [
-          "Village Officials",
-          "PEMDES Sukamaju, Cibeber, Cianjur",
-          "2020 – 2024",
-        ],
-        ["Cooking Crew", "PT. Griya Miesejati", "2017 – 2020"],
-        ["Painting Steel", "PT. Astra Honda Motor", "2013 – 2015"],
-        [
-          "Quality Control (Incoming)",
-          "PT. Toshiba Consumer Product Indonesia",
-          "2012 – 2013",
-        ],
-      ];
-      document.getElementById("exp").innerHTML = EXP.map(
-        ([t, c, y, l]) =>
-          `<li class="ml-6"><span class="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full border-2" style="background:var(--card);border-color:var(--ac)"></span><h3 class="font-semibold">${t}</h3><p class="text-sm mu">${c} · ${y}</p>${
-            l
-              ? `<ul class="mt-3 space-y-2 text-sm mu list-disc pl-5">${l
-                  .map((x) => {
-                    const [a, b] = x.split(" | ");
-                    return `<li><b style="color:var(--tx)">${a}</b> | ${b}</li>`;
-                  })
-                  .join("")}</ul>`
-              : ""
-          }</li>`,
-      ).join("");
-
-      const PR = [
-        [
-          "1. Dashboard Network Video Recorder (NVR)",
-          "A custom NVR dashboard for real-time monitoring of multi-channel security cameras.",
-          "http://nvr-system.ahmadyusuf.org/",
-        ],
-        [
-          "2. Website Kelas Sistem Informasi",
-          "Pusat informasi, komunikasi, dan dokumentasi mahasiswa Sistem Informasi: jadwal, kegiatan kelas, materi, dan dokumentasi.",
-          "https://siicbi2026.ahmadyusuf.org/",
-        ],
-        [
-          "3. Visitor Management System",
-          "Aplikasi web untuk mengelola dan memonitor kunjungan tamu: registrasi, verifikasi identitas, pencatatan, hingga monitoring.",
-          "#",
-        ],
-      ];
-      document.getElementById("proj").innerHTML = PR.map(
-        ([t, d, u], i) =>
-          `<article class="card p-5 flex flex-col"><div class="h-32 rounded-xl mb-4 grid place-items-center text-white" style="background:linear-gradient(135deg,${["#bf1a25,#8f111a", "#d92b37,#9e131d", "#bf1a25,#7a0e16"][i]})">${ic("grid", 'ic" style="width:2.5rem;height:2.5rem')}</div><h3 class="font-semibold">${t}</h3><p class="text-sm mu mt-1 flex-1">${d}</p><a href="${u}" ${u === "#" ? "" : 'target="_blank" rel="noopener"'} class="ac text-sm font-semibold mt-4 inline-flex items-center gap-1.5">Lihat Demo Project ${ic("ext", 'ic" style="width:.9rem;height:.9rem')}</a></article>`,
-      ).join("");
-
-      /* ===== DOKUMEN / MAKALAH =====
-         Format: [judul, deskripsi, path PDF]
-         Simpan file PDF di folder asset/dokumen/ lalu isi path-nya.
-         Selama path masih "#", tombol tampil sebagai "PDF segera tersedia". */
-      const DOCS = [
-        [
-          "ANALISIS PENERAPAN SISTEM INFORMASI PADA PT MAXIMUS TEKNOLOGI INDONESIA",
-          "Sistem Portal Support & Ticketing Services berbasis web (https://support.maximus-teknologi.co.id/)",
-          "/asset/document/TugasPertemuanke4-AhmadYusuf.pdf",
-        ],
-        [
-          "Peran Sistem Informasi dalam Mendukung Pengambilan Keputusan: Systematic Literature Review (SLR)",
-          "Autor: Marzuki Pilliang & Tri Kristianti",
-          "/asset/document/14.pdf",
-        ],
-        [
-          "Dokumen 3 — Judul Dokumen",
-          "Deskripsi singkat isi dokumen ini.",
-          "#",
-        ],
-      ];
-      document.getElementById("docs").innerHTML = DOCS.map(([t, d, u]) => {
-        const off = u === "#";
-        const dis = off
-          ? ' aria-disabled="true" tabindex="-1" style="opacity:.45;pointer-events:none;'
-          : ' style="';
-        return `<article class="card p-5 flex flex-col"><div class="flex items-start gap-4"><span class="grid h-12 w-12 flex-none place-items-center rounded-xl text-white" style="background:var(--button2)">${ic("pdf", 'ic" style="width:1.6rem;height:1.6rem')}</span><div class="min-w-0 flex-1"><h3 class="font-semibold">${t}</h3><p class="text-sm mu mt-1">${d}</p></div></div><div class="flex flex-wrap gap-2 mt-5"><a href="${u}" ${off ? "" : 'target="_blank" rel="noopener"'} class="rounded-xl px-4 py-2 text-sm font-semibold text-white inline-flex items-center gap-2"${dis}background:var(--button2)">${ic("eye", 'ic" style="width:1.1rem;height:1.1rem')}Lihat</a><a href="${u}" ${off ? "" : "download"} class="rounded-xl border bd px-4 py-2 text-sm font-semibold ac inline-flex items-center gap-2"${dis}">${ic("down", 'ic" style="width:1.1rem;height:1.1rem')}Download</a></div>${off ? '<p class="text-xs mu mt-2">PDF belum diunggah</p>' : ""}</article>`;
-      }).join("");
-
-      const SO = [
-        [
-          "li",
-          "LinkedIn",
-          "linkedin.com/in/ahmad-yusuf-6816711ab",
-          "https://www.linkedin.com/in/ahmad-yusuf-6816711ab/",
-        ],
-        [
-          "gh",
-          "GitHub",
-          "github.com/ahmadyusuf347",
-          "https://github.com/ahmadyusuf347",
-        ],
-        [
-          "ig",
-          "Instagram",
-          "@ahmdysf_8",
-          "https://www.instagram.com/ahmdysf_8",
-        ],
-        ["yt", "YouTube", "@yusuf_tips", "https://www.youtube.com/@yusuf_tips"],
-      ];
-      document.getElementById("soc").innerHTML = SO.map(
-        ([i, n, h, u]) =>
-          `<a href="${u}" target="_blank" rel="noopener" class="flex min-w-0 items-center gap-3 rounded-xl border bd p-3 hover:opacity-80"><span class="ac flex-none">${ic(i)}</span><span class="min-w-0 flex-1"><span class="block font-semibold text-sm">${n}</span><span class="block text-xs mu truncate">${h}</span></span></a>`,
-      ).join("");
-
-      /* ===== MUSIK =====
-         Edit daftar ini. Format: [judul, artis, path file mp3]
-         Simpan file mp3 di folder asset/musik/ */
-      const MUSIC = [
-        [
-          "Lemonade",
-          "FTISLAND [Lagu kesukaan istri]",
-          "asset/FTISLAND_Lemonade.mp3",
-        ],
-        [
-          "Circus Travelling Show",
-          "Under The Big Bright Yellow Sun (UTBBYS)",
-          "asset/Circus_Travelling_Show.mp3",
-        ],
-        [
-          "Secret Admirer",
-          "Mocca",
-          "asset/Mocca_Secret_Admirer_(Acoustic).mp3",
-        ],
-        [
-          "Hitam & Putih",
-          "Angsa & Serigala",
-          "asset/Angsa&Serigala_Hitam&Putih.mp3",
-        ],
-        [
-          "Up and Down",
-          "The S.I.G.I.T",
-          "asset/The_S.I.G.I.T._-_Up_and_Down.mp3",
-        ],
-        ["Dtourn", "The S.I.G.I.T", "asset/The_S.I.G.I.T_-_D_tourn.mp3"],
-        ["Conundrum", "The S.I.G.I.T", "asset/Conundrum.mp3"],
-      ];
-      const AUTOPLAY = true;
-      const $ = (id) => document.getElementById(id);
-      const esc = (t) =>
-        String(t).replace(
-          /[&<>"]/g,
-          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
-        );
-      const au = new Audio();
-      au.preload = "metadata";
-      au.volume = 0.7;
-      let cur = 0,
-        shuf = false,
-        pending = false,
-        seeking = false;
-      const ico = (n, z = "1.1rem") =>
-        ic(n, 'ic" style="width:' + z + ";height:" + z);
-      const fmt = (t) =>
-        isFinite(t)
-          ? Math.floor(t / 60) +
-            ":" +
-            String(Math.floor(t % 60)).padStart(2, "0")
-          : "0:00";
-      const say = (m) => {
-        $("mst").textContent = m || "";
-        $("mst").classList.toggle("hidden", !m);
-      };
-      function drawList() {
-        $("mlist").innerHTML = MUSIC.map(
-          ([t, a], i) =>
-            `<li><button type="button" class="trk${i === cur ? " on" : ""}" data-i="${i}"><span class="no">${i === cur && !au.paused ? ico("play", "0.8rem") : i + 1}</span><span class="min-w-0 flex-1"><span class="tn block truncate">${esc(t)}</span><span class="block text-xs mu truncate">${esc(a)}</span></span></button></li>`,
-        ).join("");
-      }
-      function sync() {
-        const m = MUSIC[cur];
-        if (!m) return;
-        $("mt").textContent = m[0];
-        $("ma").textContent = m[1];
-        $("mplay").innerHTML = ico(au.paused ? "play" : "pause", "1.3rem");
-        $("mplay").setAttribute("aria-label", au.paused ? "Putar" : "Jeda");
-        drawList();
-      }
-      function load(i, play) {
-        cur = (i + MUSIC.length) % MUSIC.length;
-        au.src = MUSIC[cur][2];
-        say("");
-        $("ms").value = 0;
-        $("mc").textContent = "0:00";
-        $("md").textContent = "0:00";
-        sync();
-        if (play) go();
-      }
-      function go() {
-        const r = au.play();
-        if (r && r.catch)
-          r.catch((e) => {
-            if (e.name === "NotAllowedError") {
-              pending = true;
-              $("mh").classList.remove("hidden");
-            }
-          });
-      }
-      function nextTrack() {
-        if (MUSIC.length < 2) return load(cur, true);
-        if (shuf) {
-          let n;
-          do n = Math.floor(Math.random() * MUSIC.length);
-          while (n === cur);
-          load(n, true);
-        } else load(cur + 1, true);
-      }
-      if (MUSIC.length) {
-        $("mi").innerHTML = ico("note", "1.5rem");
-        $("mshuf").innerHTML = ico("shuf");
-        $("mprev").innerHTML = ico("prev");
-        $("mnext").innerHTML = ico("next");
-        $("mmute").innerHTML = ico("vol");
-        $("mplay").onclick = () => {
-          pending = false;
-          $("mh").classList.add("hidden");
-          au.paused ? go() : au.pause();
-        };
-        $("mnext").onclick = nextTrack;
-        $("mprev").onclick = () =>
-          au.currentTime > 3 ? (au.currentTime = 0) : load(cur - 1, true);
-        $("mshuf").onclick = () => {
-          shuf = !shuf;
-          $("mshuf").setAttribute("aria-pressed", shuf);
-        };
-        $("mmute").onclick = () => {
-          au.muted = !au.muted;
-          $("mmute").innerHTML = ico(au.muted ? "mute" : "vol");
-        };
-        $("mv").oninput = (e) => {
-          au.volume = e.target.value / 100;
-          au.muted = false;
-          $("mmute").innerHTML = ico("vol");
-        };
-        $("mlist").onclick = (e) => {
-          const t = e.target.closest(".trk");
-          if (!t) return;
-          const i = +t.dataset.i;
-          if (i === cur && au.src) au.paused ? go() : au.pause();
-          else load(i, true);
-        };
-        $("ms").oninput = () => {
-          seeking = true;
-          $("mc").textContent = fmt((au.duration * $("ms").value) / 1000);
-        };
-        $("ms").onchange = () => {
-          if (isFinite(au.duration))
-            au.currentTime = (au.duration * $("ms").value) / 1000;
-          seeking = false;
-        };
-        au.ontimeupdate = () => {
-          if (seeking || !isFinite(au.duration)) return;
-          $("ms").value = (au.currentTime / au.duration) * 1000;
-          $("mc").textContent = fmt(au.currentTime);
-        };
-        au.onloadedmetadata = () => ($("md").textContent = fmt(au.duration));
-        au.onplay = () => {
-          pending = false;
-          $("mh").classList.add("hidden");
-          sync();
-        };
-        au.onpause = sync;
-        au.onended = nextTrack;
-        au.onerror = () =>
-          say(
-            "File tidak ditemukan: " +
-              MUSIC[cur][2] +
-              ". Cek nama dan lokasi file mp3.",
-          );
-        // Browser memblokir suara otomatis: mulai pada interaksi pertama.
-        ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
-          addEventListener(
-            ev,
-            (e) => {
-              if (!pending) return;
-              pending = false;
-              $("mh").classList.add("hidden");
-              if (!e.target.closest || !e.target.closest("#mplay")) go();
-            },
-            { capture: true },
-          ),
-        );
-        load(0, AUTOPLAY);
-      } else {
-        $("mp").classList.add("hidden");
-      }
-
-      paint();
-      const b = document.body,
-        tg = document.getElementById("tg");
-      const mob = () => matchMedia("(max-width:767px)").matches;
-      tg.onclick = () => {
-        if (mob()) b.classList.remove("o");
-        else b.classList.add("c");
-      };
-      document.getElementById("logo").onclick = () => {
-        if (mob()) b.classList.toggle("o");
-        else b.classList.remove("c");
-      };
-      document.getElementById("open").onclick = () => b.classList.toggle("o");
-      document
-        .querySelectorAll("#nav a")
-        .forEach((a) =>
-          a.addEventListener("click", () => b.classList.remove("o")),
-        );
-      const links = [...document.querySelectorAll("#nav a")];
-      const secs = [...document.querySelectorAll("main section")];
-      function show() {
-        let id = location.hash.slice(1);
-        if (!secs.some((s) => s.id === id)) id = "about";
-        secs.forEach((s) => s.classList.toggle("show", s.id === id));
-        links.forEach((l) => l.classList.toggle("on", l.dataset.id === id));
-        window.scrollTo(0, 0);
-      }
-      addEventListener("hashchange", show);
-      show();
-      const clk = document.getElementById("clk");
-      setInterval(
-        () =>
-          (clk.textContent = new Date().toLocaleTimeString("id-ID", {
-            hour12: false,
-          })),
-        1000,
-      );
-      document.getElementById("send").onclick = () =>
-        document.getElementById("ok").classList.remove("hidden");
+      addEventListener("hashchange", route);
+      route();
     </script>
   </body>
 </html>
