@@ -16,6 +16,11 @@
       href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
         --bg: #fff;
@@ -177,6 +182,14 @@
         align-items: center;
         font-size: 14px;
       }
+      .copyright {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25em;
+      }
+      .copyright-mark {
+        font-size: 0.9em;
+      }
       .icons {
         display: flex;
         gap: 26px;
@@ -224,7 +237,7 @@
         }
         nav {
           grid-column: 2;
-          grid-row: 1 / 3;
+          grid-row: 2;
           flex-direction: column;
           gap: 14px;
           align-self: start;
@@ -277,8 +290,8 @@
       >
       <nav>
         <a href="#home" data-v="home">Home</a>
-        <a href="#docs" data-v="docs">Docs.</a>
-        <a href="#project" data-v="project">Project</a>
+        <a href="#docs" data-v="docs">Docs</a>
+        <a href="#project" data-v="project">Labs</a>
       </nav>
       <main>
         <section class="view" id="v-home">
@@ -336,7 +349,10 @@
         </section>
       </main>
       <footer>
-        <span>© 2026 Ahmad Yusuf.</span>
+        <span class="copyright">
+          <i class="bi bi-c-circle copyright-mark" aria-hidden="true"></i>
+          <span>2026 Ahmad Yusuf.</span>
+        </span>
         <div class="icons">
           <a
             href="https://github.com/ahmadyusuf347"
