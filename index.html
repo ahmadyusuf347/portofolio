@@ -13,7 +13,7 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -29,6 +29,7 @@
         --logo-bg: #000;
         --logo-fg: #fff;
         --accent: #f2542d;
+        --separator: #e5e5e5;
         box-sizing: border-box;
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -39,6 +40,7 @@
         --muted: #999;
         --logo-bg: #f2f2f2;
         --logo-fg: #0e0e0e;
+        --separator: #333;
       }
       html {
         scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -51,7 +53,8 @@
         background: var(--bg);
         color: var(--fg);
         font-family:
-          "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
         font-weight: 400;
         font-size: 15px;
         line-height: 1.75;
@@ -177,10 +180,39 @@
         color: var(--accent);
         text-underline-offset: 4px;
       }
+      #v-home p a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+      }
+      #v-sstp .back-link {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--fg);
+        text-underline-offset: 4px;
+      }
+      #v-sstp h1 {
+        margin: 0 0 16px;
+        font-size: 20px;
+      }
+      #v-sstp pre {
+        overflow-x: auto;
+        margin: 16px 0 0;
+        padding: 16px;
+        border: 1px solid var(--separator);
+        font-size: 12px;
+        line-height: 1.75;
+      }
+      #v-sstp code {
+        font: inherit;
+      }
       ul.items {
         list-style: none;
         margin: 0;
         padding: 0;
+      }
+      #v-project ul.items {
+        list-style-type: decimal;
+        padding-left: 1.5em;
       }
       ul.items li {
         padding: 6px 0;
@@ -198,6 +230,12 @@
         color: var(--muted);
         font-size: 15px;
       }
+      #v-docs ul.items small {
+        font-size: 12px;
+      }
+      #v-project ul.items small {
+        font-size: 12px;
+      }
       footer {
         grid-column: 1/3;
         grid-row: 3;
@@ -205,6 +243,8 @@
         justify-content: space-between;
         align-items: center;
         font-size: 14px;
+        border-top: 1px solid var(--separator);
+        padding-top: 16px;
       }
       .copyright {
         display: inline-flex;
@@ -291,10 +331,14 @@
           min-height: 0;
           overflow-y: auto;
         }
+        #v-project ul.items {
+          margin-left: 0.75em;
+        }
         .view p {
           font-size: 15px;
           line-height: 1.7;
         }
+
         footer {
           grid-column: 1 / 3;
           grid-row: 3;
@@ -372,7 +416,9 @@
         <section class="view" id="v-home">
           <p>
             I am currently working at
-            <a href="https://maximus.co.id/">Maximus Teknologi Indonesia</a>
+            <a href="https://maximus.co.id/" target="_blank" rel="noopener"
+              >Maximus Teknologi Indonesia</a
+            >
             as a Technical Support and Sales Support Officer.
           </p>
           <p>
@@ -385,13 +431,38 @@
         </section>
         <section class="view" id="v-docs">
           <ul class="items">
-            <li><a href="#"></a><small>Not available yet.</small></li>
+            <li>
+              <a
+                href="/asset/Topology%20dan%20Konfigurasi%20Proxmox%20HA.pdf"
+                target="_blank"
+                rel="noopener"
+                >Proxmox HA Cluster</a
+              ><small>Topologi Proxmox HA Cluster.</small>
+            </li>
+            <li>
+              <a
+                href="#sstp"
+                >Instalation SSTP Server Mikrotik</a
+              ><small>Konfigurasi sertifikat SSTP Server Mikrotik.</small>
+            </li>
           </ul>
+        </section>
+        <section class="view" id="v-sstp">
+          <a class="back-link" href="#docs">&larr; Docs</a>
+          <h1>Instalation SSTP Server Mikrotik</h1>
+          <p>Konfigurasi sertifikat untuk SSTP Server:</p>
+          <pre><code>/certificate add name=ca-sstp common-name=ca-sstp days-valid=3650 key-usage=key-cert-sign,crl-sign
+/certificate sign ca-sstp
+/certificate add name=server-sstp common-name=YOUR_PUBLIC_IP_OR_DOMAIN subject-alt-name=IP:YOUR_PUBLIC_IP_OR_DOMAIN days-valid=730 key-usage=digital-signature,key-encipherment,tls-server
+/certificate sign server-sstp ca=ca-sstp</code></pre>
         </section>
         <section class="view" id="v-project">
           <ul class="items">
             <li>
-              <a href="https://kontraktor.kreasite.digital"
+              <a
+                href="https://kontraktor.kreasite.digital"
+                target="_blank"
+                rel="noopener"
                 >Arsitektur Website
                 <span style="color: #f2542d">(For Sale)</span></a
               ><small
@@ -402,21 +473,31 @@
             <li>
               <a
                 href="https://wa.me/628561507488?text=Halo%20Admin%2C%20saya%20ingin%20membeli%20Aplikasi%20POS%20Bengkel%20Motor"
+                target="_blank"
+                rel="noopener"
                 >Aplikasi POS Bengkel Motor
                 <span style="color: #f2542d">(For Sale)</span></a
               ><small>Aplikasi POS android untuk bengkel Motor/Mobil</small>
             </li>
             <li>
-              <a href="https://himasi-eight.vercel.app/">HIMASI Website</a
+              <a
+                href="https://himasi-eight.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >HIMASI Website</a
               ><small
                 >Website Himpunan Mahasiswa Sistem Informasi Institut Citra
                 Buana Indonesia.</small
               >
             </li>
             <li>
-              <a href="https://sisteminformasi-a.fun/">SI-01-A Website</a
+              <a
+                href="https://sisteminformasi-a.fun/"
+                target="_blank"
+                rel="noopener"
+                >SI-01-A Website</a
               ><small
-                >Website kelas Sistem Informasi A Institut Citra Buana
+                >Website kelas Sistem Informasi Institut Citra Buana
                 Indonesia.</small
               >
             </li>
@@ -471,12 +552,12 @@
     <script>
       function route() {
         var h = (location.hash || "#home").slice(1);
-        if (["home", "docs", "project"].indexOf(h) < 0) h = "home";
+        if (["home", "docs", "project", "sstp"].indexOf(h) < 0) h = "home";
         document.querySelectorAll(".view").forEach(function (e) {
           e.classList.toggle("on", e.id === "v-" + h);
         });
         document.querySelectorAll("nav a").forEach(function (a) {
-          a.classList.toggle("on", a.dataset.v === h);
+          a.classList.toggle("on", a.dataset.v === (h === "sstp" ? "docs" : h));
         });
       }
       addEventListener("hashchange", route);
